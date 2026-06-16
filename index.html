@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aloha Art Experiences — fluid art, resin, crushed glass & creative workshops at Smith Mountain Lake, Moneta, Virginia. Concept redesign mockup.">
+<title>Aloha Art Experiences — Concept Redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+<style>
+:root{
+  --pink:#FF3D7F; --pink-deep:#E81E63; --coral:#FF7B54; --orange:#FFB14E;
+  --teal:#15C2B0; --aqua:#0FB5D6; --deep:#0E3A44; --ink:#14323A;
+  --cream:#FFF6EE; --sand:#FDEBDD; --white:#fff; --purple:#A24CE0;
+  --script:'Pacifico','Brush Script MT','Segoe Script',cursive;
+  --head:'Fredoka','Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',Helvetica,Arial,system-ui,sans-serif;
+  --shadow:0 18px 50px -18px rgba(14,58,68,.35);
+  --shadow-sm:0 8px 24px -10px rgba(14,58,68,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);overflow-x:hidden;line-height:1.6}
+h1,h2,h3,.display{font-family:var(--head);line-height:1.08;font-weight:600}
+.script{font-family:var(--script);font-weight:400}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--head);font-weight:600;font-size:1rem;padding:.85rem 1.6rem;border-radius:999px;cursor:pointer;border:none;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(135deg,var(--pink),var(--coral));color:#fff;box-shadow:0 12px 28px -8px rgba(232,30,99,.6)}
+.btn-ghost{background:rgba(255,255,255,.9);color:var(--deep);box-shadow:var(--shadow-sm)}
+.btn-white{background:#fff;color:var(--pink-deep);box-shadow:var(--shadow-sm)}
+.tag{display:inline-block;font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep);background:rgba(255,61,127,.1);padding:.4rem 1rem;border-radius:999px}
+
+header{position:sticky;top:0;z-index:100;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(255,246,238,.85);border-bottom:1px solid rgba(14,58,68,.06);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 10px 30px -20px rgba(14,58,68,.5)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--script);font-size:1.7rem;color:var(--pink-deep)}
+.logo .dot{width:38px;height:38px;border-radius:12px;background:var(--pink);background:conic-gradient(from 45deg,var(--pink),var(--orange),var(--teal),var(--aqua),var(--pink));box-shadow:var(--shadow-sm)}
+.navlinks{display:flex;align-items:center;gap:1.7rem;font-family:var(--head);font-weight:500}
+.navlinks a{font-size:.98rem;position:relative;padding:.2rem 0;color:var(--deep)}
+.navlinks a.lnk::after{content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--pink);transition:width .25s}
+.navlinks a.lnk:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:none;font-size:1.7rem;color:var(--deep);cursor:pointer;line-height:1}
+.mobile-menu{display:none;flex-direction:column;background:#fff;border-bottom:1px solid rgba(14,58,68,.08);box-shadow:var(--shadow-sm)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--head);font-weight:500;color:var(--deep);padding:14px 24px;border-top:1px solid rgba(14,58,68,.05)}
+
+.hero{position:relative;padding:84px 0 96px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;z-index:0}
+.b1{width:480px;height:480px;background:var(--pink);top:-160px;right:-120px}
+.b2{width:420px;height:420px;background:var(--teal);bottom:-180px;left:-140px;opacity:.4}
+.b3{width:300px;height:300px;background:var(--orange);top:120px;left:40%;opacity:.35}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5vw,4.1rem);color:var(--deep)}
+.hero h1 .script{display:block;color:var(--pink-deep);font-size:clamp(2.2rem,4.4vw,3.4rem);transform:rotate(-2deg)}
+.hero p.lede{font-size:1.18rem;color:#3a5560;margin:1.3rem 0 2rem;max-width:34ch}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.loc{display:flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-weight:700;color:var(--teal)}
+.hero-art{position:relative;height:520px}
+.photo{position:absolute;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff;background:linear-gradient(135deg,var(--pink),var(--teal))}
+.pa{width:62%;height:74%;top:0;right:0;z-index:2}
+.pb{width:48%;height:54%;bottom:0;left:0;z-index:3;background:linear-gradient(135deg,var(--aqua),var(--orange))}
+.pc{width:34%;height:34%;top:8%;left:6%;z-index:1;border-radius:22px;background:linear-gradient(135deg,var(--orange),var(--pink))}
+.float-badge{position:absolute;z-index:5;background:#fff;border-radius:18px;padding:.7rem 1rem;box-shadow:var(--shadow);font-family:var(--head);font-weight:600;display:flex;align-items:center;gap:.55rem;font-size:.92rem}
+.fb1{bottom:14%;right:-6px}
+.fb2{top:-14px;left:34%}
+.star{color:var(--orange)}
+
+.strip{background:linear-gradient(135deg,var(--deep),#0a2b33);color:#fff;padding:18px 0;overflow:hidden}
+.marq{display:flex;gap:3rem;white-space:nowrap;animation:scroll 26s linear infinite;font-family:var(--head);font-weight:500;font-size:1.05rem;will-change:transform}
+.marq span{display:flex;align-items:center;gap:3rem;opacity:.92}
+.marq b{color:var(--orange)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sec{padding:92px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 54px}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);color:var(--deep);margin:.7rem 0}
+.sec-head p{color:#52707a;font-size:1.08rem}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card .ic{height:84px;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.card .body{padding:6px 22px 26px}
+.card h3{font-size:1.28rem;color:var(--deep);margin-bottom:.4rem}
+.card p{color:#5d7882;font-size:.97rem}
+.card .more{margin-top:1rem;font-family:var(--head);font-weight:600;color:var(--pink-deep);font-size:.95rem;display:inline-flex;align-items:center;gap:.35rem}
+.c1{background:linear-gradient(135deg,#FFE3EF,#FFD6C7)}
+.c2{background:linear-gradient(135deg,#D6F5F1,#C9ECFB)}
+.c3{background:linear-gradient(135deg,#FFEFD2,#FFE0D0)}
+.c4{background:linear-gradient(135deg,#EFE0FB,#FAD9EC)}
+.c5{background:linear-gradient(135deg,#D9F7E8,#CFF0F5)}
+.c6{background:linear-gradient(135deg,#FFE9EC,#FFE7CF)}
+.c7{background:linear-gradient(135deg,#E3F1FF,#DCE9FF)}
+.c8{background:linear-gradient(135deg,#FFE6D4,#FFD9E6)}
+.c9{background:linear-gradient(135deg,#E9FBE0,#FFF4CF)}
+
+.signature{background:var(--sand)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.fluid-panel{position:relative;height:440px;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--pink),var(--orange),var(--teal))}
+.split h2{font-size:clamp(2rem,3.4vw,2.7rem);color:var(--deep);margin:.8rem 0 1rem}
+.split p{color:#516e78;font-size:1.05rem;margin-bottom:1rem}
+.check{display:flex;flex-direction:column;gap:.7rem;margin:1.4rem 0 2rem}
+.check li{list-style:none;display:flex;align-items:center;gap:.7rem;font-weight:600;color:var(--deep)}
+.check .tick{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--aqua));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+
+.gallery{columns:4;column-gap:16px}
+.gallery .g{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);position:relative;min-height:170px;background:linear-gradient(135deg,var(--coral),var(--aqua))}
+.gallery .g img{transition:transform .5s}
+.gallery .g:hover img{transform:scale(1.08)}
+.gallery .g::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(232,30,99,.25));opacity:0;transition:opacity .3s}
+.gallery .g:hover::after{opacity:1}
+
+.about{background:linear-gradient(135deg,#0E3A44,#0a2b33);color:#fff}
+.about .split p{color:#bfe0e3}
+.about h2{color:#fff}
+.about .num{display:flex;gap:34px;margin-top:1.6rem;flex-wrap:wrap}
+.about .num b{font-family:var(--head);font-size:2.2rem;color:var(--orange);display:block;line-height:1}
+.about .num span{font-size:.92rem;color:#9fc4c8}
+
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test{background:#fff;border-radius:22px;padding:30px;box-shadow:var(--shadow-sm)}
+.test .stars{color:var(--orange);font-size:1.1rem;margin-bottom:.7rem}
+.test p{color:#3f5b64;font-style:italic;margin-bottom:1.2rem}
+.test .who{display:flex;align-items:center;gap:.7rem;font-weight:700}
+.test .av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--head)}
+
+.cta{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--pink),var(--coral),var(--orange));color:#fff;text-align:center;padding:84px 0}
+.cta h2{font-size:clamp(2rem,4vw,3rem)}
+.cta p{font-size:1.15rem;opacity:.95;margin:1rem auto 2rem;max-width:46ch}
+.cta .hero-cta{justify-content:center}
+
+footer{background:#0a2b33;color:#bfe0e3;padding:64px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{font-family:var(--head);color:#fff;margin-bottom:1rem;font-size:1.05rem}
+footer a{display:block;padding:.28rem 0;color:#a9cfd3;font-size:.95rem}
+footer a:hover{color:var(--orange)}
+.flogo{font-family:var(--script);font-size:1.6rem;color:#fff;margin-bottom:.8rem}
+.fbar{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.86rem;color:#7fa6ab}
+.fnote{text-align:center;font-size:.8rem;color:#5e8389;margin-top:14px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero .wrap,.split{grid-template-columns:1fr;gap:38px}
+  .hero-art{height:420px;margin-top:10px}
+  .grid,.tests{grid-template-columns:1fr 1fr}
+  .gallery{columns:2}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .navlinks{display:none}
+  .menu-btn{display:block}
+}
+@media(max-width:560px){
+  .grid,.tests{grid-template-columns:1fr}
+  .gallery{columns:2}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .about .num{gap:22px}
+}
+@media (prefers-reduced-motion: reduce){
+  .marq{animation:none}
+  .reveal{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div style="background:#14323A;color:#fff;text-align:center;font-family:var(--head);font-size:.82rem;letter-spacing:.05em;padding:7px 12px">
+  &#10042; CONCEPT REDESIGN MOCKUP &mdash; prepared for Aloha Art Experiences &#10042;
+</div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span>Aloha</a>
+    <nav class="navlinks">
+      <a class="lnk" href="#experiences">Experiences</a>
+      <a class="lnk" href="#signature">Fluid Art</a>
+      <a class="lnk" href="#gallery">Gallery</a>
+      <a class="lnk" href="#about">About</a>
+      <a class="lnk" href="#events">Events</a>
+      <a class="btn btn-primary" href="tel:540-525-4249" style="padding:.6rem 1.2rem">&#128222; Book Now</a>
+    </nav>
+    <button class="menu-btn" id="mbtn" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a href="#experiences">Experiences</a>
+    <a href="#signature">Fluid Art</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#events">Events</a>
+    <a href="tel:540-525-4249">&#128222; Call / Text 540-525-4249</a>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag">Moneta &middot; Smith Mountain Lake, VA</span>
+      <h1>Pour. Create.<span class="script">Aloha.</span></h1>
+      <p class="lede">Hands-on fluid art, resin &amp; crushed-glass experiences for parties, team building, birthdays and unforgettable creative days at the lake.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#experiences">Explore Experiences</a>
+        <a class="btn btn-ghost" href="tel:540-525-4249">&#128222; Call / Text 540-525-4249</a>
+      </div>
+      <div class="loc">&#11088; Loved by families, groups &amp; lake visitors across SML</div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="photo pa"><img alt="Family celebrating their finished fluid art with shaka signs" src="https://static.wixstatic.com/media/7f1fa9_898b3824102845e38c57c1f767c15b3a~mv2.jpg" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="photo pb"><img alt="Vibrant blue fluid art paint pour" src="https://static.wixstatic.com/media/7f1fa9_d654e2c4b3ec468ab777f7fcd9fca6da~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="photo pc"><img alt="Resin beach scene art" src="https://static.wixstatic.com/media/7f1fa9_5a1e367f768542a0a2ff8a28403d924c~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="float-badge fb1"><span class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 experiences</div>
+      <div class="float-badge fb2">&#127912; 9 art experiences</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="marq">
+    <span>Fluid Art <b>&middot;</b> Resin Tumblers <b>&middot;</b> Charcuterie Boards <b>&middot;</b> Crushed Glass <b>&middot;</b> Cowboy Hats <b>&middot;</b> Paint Parties <b>&middot;</b> SLIME <b>&middot;</b> Puppy Painting <b>&middot;</b> Birthday Parties <b>&middot;</b> Splatter Tent <b>&middot;</b></span>
+    <span>Fluid Art <b>&middot;</b> Resin Tumblers <b>&middot;</b> Charcuterie Boards <b>&middot;</b> Crushed Glass <b>&middot;</b> Cowboy Hats <b>&middot;</b> Paint Parties <b>&middot;</b> SLIME <b>&middot;</b> Puppy Painting <b>&middot;</b> Birthday Parties <b>&middot;</b> Splatter Tent <b>&middot;</b></span>
+  </div>
+</div>
+
+<section class="sec" id="experiences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">What we offer</span>
+      <h2>Choose Your Art Experience</h2>
+      <p>Walk-in friendly, party-ready, and led step-by-step. No experience needed &mdash; just bring your crew and your creativity.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ic c1">&#127754;</div><div class="body"><h3>Fluid Art</h3><p>Pour, tilt and swirl acrylics into one-of-a-kind canvases. Our signature, mesmerizing experience.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c2">&#129380;</div><div class="body"><h3>Resin Cups &amp; Tumblers</h3><p>Design glossy, custom resin tumblers you'll actually use every day.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c3">&#129472;</div><div class="body"><h3>Charcuterie &amp; Crushed Glass</h3><p>Resin-pour stunning charcuterie boards &amp; Lazy Susans with shimmering crushed glass.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c4">&#129312;</div><div class="body"><h3>Design Your Cowboy Hat</h3><p>Style a custom cowboy hat with burns, bands, charms and a whole lot of personality.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c5">&#127912;</div><div class="body"><h3>Paint Parties &amp; Groups</h3><p>Team building, girls' nights, and group events &mdash; guided, social and seriously fun.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c6">&#129705;</div><div class="body"><h3>SLIME Experience</h3><p>Stretchy, sparkly, sensory fun. A kid-favorite that's perfect for mobile events.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c7">&#128054;</div><div class="body"><h3>Pupcaso Puppy Painting</h3><p>Your pup makes a paw-print masterpiece &mdash; a one-of-a-kind keepsake.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c8">&#127874;</div><div class="body"><h3>Birthday Parties</h3><p>Stress-free, creative celebrations the birthday star (and parents) will love.</p><span class="more">Learn more &rarr;</span></div></div>
+      <div class="card reveal"><div class="ic c9">&#128165;</div><div class="body"><h3>Splatter Tent</h3><p>Step in, splatter out. An all-out, throw-the-paint, wear-it-proudly blast.</p><span class="more">Learn more &rarr;</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec signature" id="signature">
+  <div class="wrap split">
+    <div class="fluid-panel reveal">
+      <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract fluid art paint pour">
+        <defs>
+          <filter id="marble"><feTurbulence type="turbulence" baseFrequency="0.012 0.018" numOctaves="5" seed="7" result="n"/>
+            <feDisplacementMap in="g" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF3D7F"/><stop offset="28%" stop-color="#FF7B54"/>
+            <stop offset="52%" stop-color="#FFB14E"/><stop offset="74%" stop-color="#15C2B0"/>
+            <stop offset="100%" stop-color="#0FB5D6"/></linearGradient>
+        </defs>
+        <rect width="600" height="440" fill="url(#g)"/>
+        <rect width="600" height="440" fill="url(#g)" filter="url(#marble)"/>
+        <rect width="600" height="440" fill="url(#g)" filter="url(#marble)" opacity="0.5" transform="translate(40,20)"/>
+      </svg>
+      <div class="float-badge" style="bottom:18px;left:18px">&#10024; Real resin pour, every time</div>
+    </div>
+    <div class="reveal">
+      <span class="tag">Our signature</span>
+      <h2>Fluid &amp; Resin Art, Made for Everyone</h2>
+      <p>There's no wrong way to pour. Our studio at Smith Mountain Lake makes it easy for first-timers and creatives alike to make something genuinely beautiful &mdash; and take it home the same day.</p>
+      <ul class="check">
+        <li><span class="tick">&#10003;</span> All supplies, aprons &amp; guidance included</li>
+        <li><span class="tick">&#10003;</span> Great for ages 5 to adult</li>
+        <li><span class="tick">&#10003;</span> Book the studio or bring us to you (mobile events)</li>
+        <li><span class="tick">&#10003;</span> Perfect for parties, teams &amp; date nights</li>
+      </ul>
+      <a class="btn btn-primary" href="#cta">Book an Experience</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">From the studio</span>
+      <h2>A Peek at the Magic</h2>
+      <p>Real pieces and real smiles from Aloha Art Experiences.</p>
+    </div>
+    <div class="gallery">
+      <div class="g reveal"><img alt="Girl decorating a tumbler cup" src="https://static.wixstatic.com/media/7f1fa9_1c432f637b8f4e87bbc0e313e51d56a4~mv2.jpeg" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Charcuterie board river pour" src="https://static.wixstatic.com/media/7f1fa9_8fe6f11b713744c3ae7508da47e0463c~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Mother and son after fluid art project" src="https://static.wixstatic.com/media/7f1fa9_ffddea3a772849bebeb51b6b81add770~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Painted turtle on glass" src="https://static.wixstatic.com/media/7f1fa9_c5593e740bda494f8cde2d4aa2d64834~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Woman with detailed resin ocean artwork" src="https://static.wixstatic.com/media/7f1fa9_8912f60fa8764c379ef5e5c4a5373d0e~mv2.jpg" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Pupcaso puppy painting" src="https://static.wixstatic.com/media/7f1fa9_36893b08b4964c71b4889bcde78d6a85~mv2.jpeg" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Child holding a bucket of slime" src="https://static.wixstatic.com/media/7f1fa9_2fe901ae6c744f9991ea11d3d6d4ecb6~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Employee pouring resin over giant fluid art" src="https://static.wixstatic.com/media/7f1fa9_3cea71fcc9e8417689ace61b55c95f4c~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Charcuterie board in earth tones" src="https://static.wixstatic.com/media/7f1fa9_ef6c10ed823549a79b06dd9aa315e3c5~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Girl at birthday party creating resin art cup" src="https://static.wixstatic.com/media/7f1fa9_3c94ab8140744a58bb8ff2dad8236baa~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Retail products made in the studio" src="https://static.wixstatic.com/media/7f1fa9_612e923042b447bb8e9b90a940024629~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+      <div class="g reveal"><img alt="Aloha neon sign above paint bottles" src="https://static.wixstatic.com/media/7f1fa9_94ea2f4671ac400f8707dc1f25791697~mv2.png" loading="lazy" onerror="this.style.opacity=0"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="tag" style="background:rgba(255,177,78,.18);color:var(--orange)">Aloha spirit</span>
+      <h2>Where the Lake Meets Creativity</h2>
+      <p>Tucked in Moneta at Smith Mountain Lake, Aloha Art Experiences is a welcoming studio built on one idea: everyone is an artist. Whether you're celebrating, team-building, or just escaping for the afternoon, you'll leave with a finished piece and a great story.</p>
+      <p>From fluid art and resin to crushed glass, slime and puppy painting, we bring the fun &mdash; in-studio or mobile to your event.</p>
+      <div class="num">
+        <div><b>9+</b><span>Unique experiences</span></div>
+        <div><b>All</b><span>Ages welcome</span></div>
+        <div><b>SML</b><span>On the lake in Moneta</span></div>
+      </div>
+    </div>
+    <div class="fluid-panel reveal" style="height:380px;border:6px solid rgba(255,255,255,.15)">
+      <img alt="Enthusiastic guest with resin ocean artwork" src="https://static.wixstatic.com/media/7f1fa9_8912f60fa8764c379ef5e5c4a5373d0e~mv2.jpg" loading="lazy" onerror="this.style.opacity=0">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tag">Kind words</span>
+      <h2>Guests Leave Glowing</h2>
+      <p>*Sample testimonials shown to illustrate layout.</p>
+    </div>
+    <div class="tests">
+      <div class="test reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Hands down the most fun we've had at the lake. Our whole group made gorgeous boards and laughed the entire time."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,var(--pink),var(--coral))">JM</span>Jenna M.</div></div>
+      <div class="test reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Booked the splatter tent for my daughter's birthday &mdash; the kids are still talking about it. So easy and so worth it."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,var(--teal),var(--aqua))">RT</span>Ryan T.</div></div>
+      <div class="test reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Did the resin tumbler class for a girls' night. Welcoming, creative, and we all took home something we love."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,var(--orange),var(--purple))">SP</span>Sofia P.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap" style="position:relative;z-index:2">
+    <h2 class="reveal">Ready to Make Something Beautiful?</h2>
+    <p class="reveal">Book online in minutes or call/text us directly &mdash; parties, groups and walk-ins all welcome.</p>
+    <div class="hero-cta reveal">
+      <a class="btn btn-white" href="#">&#128197; Book Online</a>
+      <a class="btn btn-ghost" href="tel:540-525-4249">&#128222; 540-525-4249</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="events" style="padding:70px 0">
+  <div class="wrap reveal" style="text-align:center">
+    <span class="tag">Upcoming</span>
+    <h2 style="color:var(--deep);font-size:2rem;margin:.6rem 0 1rem">Events &amp; Open Pour Nights</h2>
+    <p style="color:#52707a;max-width:46ch;margin:0 auto 1.4rem">From seasonal workshops to ladies' nights, there's always something happening at the studio.</p>
+    <a class="btn btn-primary" href="#">See the Calendar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="flogo">Aloha Art Experiences</div>
+        <p style="color:#a9cfd3;font-size:.95rem;max-width:30ch">Fluid &amp; resin art experiences in Moneta at Smith Mountain Lake, Virginia.</p>
+      </div>
+      <div><h4>Experiences</h4><a href="#">Fluid Art</a><a href="#">Resin Tumblers</a><a href="#">Charcuterie Boards</a><a href="#">Paint Parties</a></div>
+      <div><h4>Visit</h4><a href="#">About</a><a href="#">Gallery</a><a href="#">Events</a><a href="#">FAQs</a></div>
+      <div><h4>Get in touch</h4><a href="tel:540-525-4249">&#128222; 540-525-4249</a><a href="#">&#128205; Moneta, VA (SML)</a><a href="#">&#128197; Book Online</a></div>
+    </div>
+    <div class="fbar"><span>&copy; 2026 Aloha Art Experiences. All rights reserved.</span><span>Concept redesign mockup</span></div>
+    <div class="fnote">This is a design concept created for presentation purposes. Photography &copy; Aloha Art Experiences.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hdr=document.getElementById('hdr');
+  window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>10)});
+  var mbtn=document.getElementById('mbtn'),mmenu=document.getElementById('mmenu');
+  mbtn.addEventListener('click',function(){
+    var open=mmenu.classList.toggle('open');
+    mbtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mmenu.classList.remove('open');mbtn.setAttribute('aria-expanded','false')})});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>
